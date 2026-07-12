@@ -1,28 +1,27 @@
-import { useState, useEffect } from 'react';
 import {
-  Plus,
-  Minus,
-  Search,
-  Settings,
+  AlertCircle,
   AlertTriangle,
   Check,
-  RefreshCw,
-  X,
-  History,
-  User,
-  Send,
-  PlusCircle,
-  AlertCircle,
   Database,
   Edit2,
-  Share2
+  History,
+  Minus,
+  Plus,
+  PlusCircle,
+  RefreshCw,
+  Search,
+  Settings,
+  Share2,
+  Stethoscope,
+  User,
+  X
 } from 'lucide-react';
-import { supabase } from './supabaseClient';
-import AddMedicineDrawer from './components/AddMedicineDrawer';
-import EditMedicineDrawer from './components/EditMedicineDrawer';
-import MedicineCardSkeleton from './components/MedicineCardSkeleton';
+import { useEffect, useState } from 'react';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
+import MedicineForm from './components/MedicineForm';
+import MedicineCardSkeleton from './components/MedicineCardSkeleton';
+import { supabase } from './supabaseClient';
 
 const INITIAL_MEDICINES = [
   { name: 'Paracetamol 500mg', category: 'Analgesic', unit: 'tablet', current_quantity: 150, threshold_level: 20 },
@@ -387,19 +386,6 @@ function App() {
     window.open(whatsappUrl, '_blank');
   };
 
-  // Save CallMeBot WhatsApp Settings
-  const handleSaveSetup = (e) => {
-    e.preventDefault();
-
-    if (callmebotPhone) localStorage.setItem('clinic_callmebot_phone', callmebotPhone);
-    else localStorage.removeItem('clinic_callmebot_phone');
-
-    if (callmebotApiKey) localStorage.setItem('clinic_callmebot_apikey', callmebotApiKey);
-    else localStorage.removeItem('clinic_callmebot_apikey');
-
-    setIsSettingsOpen(false);
-    addToast('WhatsApp credentials saved successfully.', 'success');
-  };
 
   const sortedMedicines = [...medicines].sort((a, b) => {
     const aLow = Number(a.current_quantity) <= Number(a.threshold_level);
@@ -440,46 +426,11 @@ function App() {
       <header className="app-header">
         <div className="logo-section">
           <div className="logo-icon">
-            <Plus size={22} strokeWidth={3} />
+            <Stethoscope size={22} strokeWidth={2.5} />
           </div>
-          <h1>Clinic Stock</h1>
-        </div>
-        <div className="header-actions">
-          {supabase && (
-            <button
-              type="button"
-              className={`btn-icon ${isRefreshing ? 'animate-spin' : ''}`}
-              onClick={() => fetchData(true)}
-              title="Refresh Data"
-            >
-              <RefreshCw size={18} />
-            </button>
-          )}
-          <button
-            type="button"
-            className="btn-icon"
-            onClick={() => setIsSettingsOpen(true)}
-            title="Settings"
-          >
-            <Settings size={18} />
-          </button>
+          <h1>Arif Poly Clinic Stocks</h1>
         </div>
       </header>
-
-      {/* Quick Compounder User Selector */}
-      <section className="user-bar">
-        <div className="user-selector">
-          <User size={16} className="text-muted" />
-          <span>Logged as:</span>
-          <input
-            type="text"
-            className="user-input"
-            value={activeUser}
-            onChange={(e) => setActiveUser(e.target.value)}
-            placeholder="Compounder Name"
-          />
-        </div>
-      </section>
 
       {/* Main Content Area */}
       <main className="main-content">
@@ -577,7 +528,32 @@ function App() {
             className="btn-success-action"
             onClick={handleShareWhatsApp}
           >
-            <Share2 size={18} /> Share Low Stock
+            <svg
+              version="1.1"
+              id="Capa_1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlnsXlink="http://www.w3.org/1999/xlink"
+              x="0px"
+              y="0px"
+              viewBox="0 0 20 20"
+              style={{ enableBackground: "new 0 0 58 58" }}
+              xmlSpace="preserve"
+              width={20}
+              height={20}
+            >
+              <g>
+                <path
+                  style={{ fill: "#2CB742" }}
+                  d="m0 20 1.72 -5.16A9.776 9.776 0 0 1 0.345 9.828C0.345 4.4 4.745 0 10.172 0S20 4.4 20 9.828 15.6 19.655 10.172 19.655a9.793 9.793 0 0 1 -4.572 -1.129z"
+                />
+                <path
+                  style={{ fill: "#FFFFFF" }}
+                  d="M16.442 13.098c-0.454 -0.858 -2.127 -1.838 -2.127 -1.838 -0.379 -0.216 -0.836 -0.24 -1.051 0.145 0 0 -0.544 0.652 -0.682 0.746 -0.632 0.428 -1.217 0.411 -1.808 -0.179l-1.373 -1.373 -1.373 -1.373c-0.591 -0.591 -0.607 -1.176 -0.179 -1.808 0.094 -0.138 0.746 -0.682 0.746 -0.682 0.385 -0.216 0.361 -0.673 0.145 -1.051 0 0 -0.981 -1.673 -1.838 -2.127a0.941 0.941 0 0 0 -1.104 0.166l-0.606 0.606c-1.923 1.923 -0.976 4.094 0.947 6.017l1.758 1.758 1.758 1.758c1.923 1.923 4.094 2.87 6.017 0.947l0.606 -0.606a0.941 0.941 0 0 0 0.166 -1.105"
+                />
+              </g>
+            </svg>
+
+            Share
           </button>
         </div>
 
@@ -782,19 +758,15 @@ function App() {
 
       </main>
 
-      {/* Drawer: Add Medicine Form */}
-      <AddMedicineDrawer
-        isOpen={isAddOpen}
-        onClose={() => setIsAddOpen(false)}
-        onAdd={handleAddMedicine}
-      />
-
-      <EditMedicineDrawer
-        isOpen={!!selectedEditMed}
-        medicine={selectedEditMed}
-        onClose={() => setSelectedEditMed(null)}
-        onUpdate={handleUpdateMedicine}
-        onDelete={handleDeleteMedicine}
+      <MedicineForm
+        isOpen={isAddOpen || !!selectedEditMed}
+        initialData={selectedEditMed}
+        onClose={() => {
+          setIsAddOpen(false);
+          setSelectedEditMed(null);
+        }}
+        onSubmit={selectedEditMed ? (data) => handleUpdateMedicine(selectedEditMed.id, data) : handleAddMedicine}
+        onDelete={selectedEditMed ? () => handleDeleteMedicine(selectedEditMed.id) : undefined}
       />
     </>
   );

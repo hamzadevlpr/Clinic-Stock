@@ -1056,3 +1056,22 @@ h1, h2, h3, h4 {
   justify-content: center;
   margin-bottom: 8px;
 }
+
+/* Form Validation styling */
+.form-input.error,
+.form-select.error {
+  border-color: var(--danger) !important;
+}
+
+.form-input.error:focus,
+.form-select.error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.error-message {
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 2px;
+  display: block;
+}
