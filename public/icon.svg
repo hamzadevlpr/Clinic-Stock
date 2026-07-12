@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="128" fill="url(#grad)"/>
+  <!-- Shield/Outline -->
+  <rect x="96" y="96" width="320" height="320" rx="96" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-width="8" stroke-opacity="0.2"/>
+  <!-- Cross Symbol -->
+  <path d="M 224 144 L 288 144 L 288 224 L 368 224 L 368 288 L 288 288 L 288 368 L 224 368 L 224 288 L 144 288 L 144 224 L 224 224 Z" fill="#ffffff" filter="url(#shadow)"/>
+  <!-- Sparkles -->
+  <circle cx="380" cy="140" r="16" fill="#ffffff" opacity="0.8"/>
+  <circle cx="130" cy="370" r="12" fill="#ffffff" opacity="0.6"/>
+</svg>

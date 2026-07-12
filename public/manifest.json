@@ -1,0 +1,18 @@
+{
+  "short_name": "ClinicStock",
+  "name": "Clinic Stock Management",
+  "description": "Mobile-first PWA for tracking clinic medicine stock.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0d0e12",
+  "theme_color": "#6366f1",
+  "display": "standalone",
+  "orientation": "portrait"
+}
